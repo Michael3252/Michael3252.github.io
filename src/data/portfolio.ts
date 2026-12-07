@@ -31,7 +31,7 @@ export const projects: Project[] = [
     summary: "공동 편집 설계 도구를 만들어 운영합니다. 사용자 피드백을 받아 캔버스에 객체별 띠지와 파일 확장자 아이콘을 추가했습니다.",
     role: "설계 도구를 직접 기획하고 개발해 운영하고 있습니다. 객체마다 잠금을 두고 변경 내용을 실시간으로 동기화해, 팀원들이 같은 캔버스에서 서로 다른 구성 요소를 동시에 편집할 수 있게 했습니다.",
     tags: ["JavaScript", "Fastify", "WebSocket", "SQLite"],
-    cover: "interface-map", coverAlt: "JETANK 예제의 구성 요소와 연결선을 보여주는 Interface Map 체험 화면",
+    cover: "interface-map-cover", coverAlt: "옷 쇼핑몰의 화면, API 서버, 서비스와 데이터베이스를 객체로 두고 호출 관계를 연결선으로 이은 Interface Map 캔버스",
     reading: [
       ["설계 변경을 한곳에서 확인하기", "인터페이스가 바뀌면 팀원들은 여러 문서를 대조해야 했습니다. 시스템 구성 요소와 통신 규칙을 한 캔버스에 담고, 설계를 JSON으로 내보내거나 다시 불러올 수 있게 했습니다. 팀원과 외부 AI가 같은 설계 정보를 주고받는 방식입니다."],
       ["공동 편집에서 변경이 겹칠 때", "브라우저 편집기는 JavaScript ES Modules로, 서버는 Fastify와 SQLite로 만들었습니다. WebSocket으로 편집 상태를 공유하고, 객체별 잠금과 접근 권한을 적용해 누가 어떤 객체를 편집할 수 있는지 정했습니다."],

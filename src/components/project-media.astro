@@ -6,7 +6,7 @@ interface Props { project: Project }
 const { project: p } = Astro.props;
 const demos = [["timeline","검증 일정 타임라인"], ["report","결함과 시험 현황 보고서"], ["comparison","프로젝트별 검증 결과 비교"], ["curves","버그커브와 TC 실행률 비교"]];
 ---
-{p.slug === "interface-map" && <figure class="case-figure"><a href="/media/interface-map.webp" aria-label={p.coverAlt + " 크게 보기"}><img src="/media/interface-map.webp" width="1920" height="1080" loading="lazy" alt={p.coverAlt} /></a><figcaption>Interface Map 체험판에서 연 JETANK 공정 자동화 예제입니다. 그리퍼와 팔 IK 객체를 선택해 왼쪽에 상세 정보가 열려 있습니다.</figcaption></figure>}
+{p.slug === "interface-map" && <figure class="case-figure"><a href="/media/interface-map.webp" aria-label={p.coverAlt + " 크게 보기"}><img src="/media/interface-map.webp" width="2000" height="1125" loading="lazy" alt={p.coverAlt} /></a><figcaption>Interface Map으로 그린 옷 쇼핑몰 구조입니다. 웹 앱의 화면부터 API 서버, 서비스, 데이터베이스까지 객체 22개와 인터페이스 38개를 한 캔버스에 담았습니다.</figcaption></figure>}
 {p.slug === "maritime-search" && <div>
   <figure class="case-figure"><img src="/media/maritime-demo.webp" width="1440" height="900" loading="lazy" alt={p.coverAlt} /><figcaption>현행 DRIFT 데모의 12시간 후 수색 구역입니다. 저장소에서 제공하는 모의 데이터로 실행했습니다.</figcaption></figure>
   <figure class="case-figure"><img src="/media/hackathon-award.webp" width="1600" height="1067" loading="lazy" alt="해커톤 시상식에서 고용노동부 장관상을 받은 팀" /><figcaption>SSAFY X Kakao Tech Bootcamp AI Hackathon 시상식</figcaption></figure>
