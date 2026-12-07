@@ -1,5 +1,16 @@
 # 사진, 영상과 모델 자료 안내
 
+## 2026.12.07 에너지 예측 프로젝트에 추가한 자료
+
+원본은 사용자의 발표자료 pptx에 들어 있던 이미지다. 원본은 그대로 두고 웹용 WebP를 따로 만들었다.
+
+| 파일 | 원본 | 용도 |
+| --- | --- | --- |
+| public/media/solar-forecast-clouds.webp | 태양광 7주차 발표의 K-Means 구름 영역 추출 화면. 창 테두리와 도구 막대만 잘라냄, 1196×428 | 태양광 발전량 예측 상세 |
+| public/media/solar-forecast-prediction.webp | 태양광 최종발표의 2025.01.01 실제와 예측 발전량 그래프, 1189×490 | 태양광 발전량 예측 상세 |
+| public/media/power-demand-errors.webp | 전력수요 최종발표의 2024.11.06과 2024.01.20 오차 분석 그래프 두 장을 나란히 배치, 855×330 | 전력 수요 예측 상세 |
+| public/media/power-demand-holiday.webp | 전력수요 최종발표의 2024.02.09 설 연휴 예측 비교 그래프, 632×360 | 전력 수요 예측 상세 |
+
 ## 2026.11.26 로컬에서 추가한 자료
 
 - SW 품질 관리 업무 지원 플랫폼의 대표 화면은 `quality-feature-comparison.webp`다. 제공된 `vlog-final.html#/dashboard?pkg=ARC26A&row=a3&view=fc`에서 비교 대상 여섯 개를 선택한 뒤 Feature Comparison 표를 캡처했다. 표에는 가상 데이터가 표시된다.

@@ -9,7 +9,7 @@ const sitemap = read(join(root, "sitemap.xml"));
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 const details = routes.filter(route => /^\/projects\/[^/]+\/$/.test(route));
 assert.equal(new Set(routes).size, routes.length, "사이트맵 경로 중복");
-assert.equal(details.length, 10, "프로젝트 상세 수");
+assert.equal(details.length, 9, "프로젝트 상세 수");
 assert.equal(readdirSync(join(root, "demos")).filter(name => name.endsWith(".html")).length, 4);
 
 function fileFor(url) {
@@ -48,10 +48,14 @@ const umi = read(join(root, "projects", "umi", "index.html"));
 assert.doesNotMatch(umi, /<video\b|\.mp4\b/i, "UMI에는 스크린샷만 게시");
 for (const [html, photos] of [
   [umi, ["umi-simulation", "umi-gripper"]],
-  [read(join(root, "projects", "autonomous-taxi", "index.html")), ["taxi-road", "taxi-bev", "taxi-segmentation", "taxi-virtual-gps"]]
+  [read(join(root, "projects", "autonomous-taxi", "index.html")), ["taxi-road", "taxi-bev", "taxi-segmentation", "taxi-virtual-gps"]],
+  [read(join(root, "projects", "solar-forecast", "index.html")), ["solar-forecast-clouds", "solar-forecast-prediction"]],
+  [read(join(root, "projects", "power-demand", "index.html")), ["power-demand-errors", "power-demand-holiday"]]
 ]) {
   for (const photo of photos) assert.ok(html.includes(`src="/media/${photo}.webp"`), "상세 사진 누락 " + photo);
 }
+assert.ok(!existsSync(join(root, "projects", "wind-forecast")), "삭제한 풍력 프로젝트 상세");
+assert.ok(!archive.includes("풍력"), "목록에 풍력 프로젝트 노출");
 const glb = readFileSync(join(root, "models", "so101.glb"));
 assert.equal(glb.toString("ascii", 0, 4), "glTF");
 assert.equal(glb.readUInt32LE(8), glb.length);
