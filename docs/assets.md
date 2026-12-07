@@ -11,6 +11,11 @@
 | public/media/power-demand-errors.webp | 전력수요 최종발표의 2024.11.06과 2024.01.20 오차 분석 그래프 두 장을 나란히 배치, 855×330 | 전력 수요 예측 상세 |
 | public/media/power-demand-holiday.webp | 전력수요 최종발표의 2024.02.09 설 연휴 예측 비교 그래프, 632×360 | 전력 수요 예측 상세 |
 
+## 2026.12.07 교체한 화면
+
+- `public/media/interface-map.webp`를 새로 캡처했다. 운영 체험판(app.interface-map.org/trial)의 JETANK 예제를 1600×900 화면, 2배 해상도로 열고 그리퍼와 팔 IK 객체를 선택한 뒤 45%로 확대했다. 2026.12.06 바뀐 객체 카드, 호출 연결선과 왼쪽 상세 패널이 보인다. 웹용은 1920×1080으로 줄였다.
+- SW 품질 관리 업무 지원 플랫폼의 FormHost 폼 이미지(`quality-form.webp`)를 사용자 요청으로 빼고, 업무 에이전트 목업 두 장으로 바꿨다. `quality-agent-scope.webp`는 조회 범위 확인 폼을 띄운 단계, `quality-agent-report.webp`는 만든 report.html을 띄운 단계이며 각각 1920×1200이다. TES.Web 데모의 디자인으로 재구성한 화면이고 건수, Pass율, 결함 ID와 날짜는 가상 값이다. 웹 설명에 이를 적었다.
+
 ## 2026.11.26 로컬에서 추가한 자료
 
 - SW 품질 관리 업무 지원 플랫폼의 대표 화면은 `quality-feature-comparison.webp`다. 제공된 `vlog-final.html#/dashboard?pkg=ARC26A&row=a3&view=fc`에서 비교 대상 여섯 개를 선택한 뒤 Feature Comparison 표를 캡처했다. 표에는 가상 데이터가 표시된다.
@@ -21,7 +26,7 @@
 
 ## 2026.11.25 로컬 구현에 사용한 자료
 
-- `public/media/interface-map.webp`는 운영 체험판의 JETANK 예제에서 그리퍼 제어 객체를 선택해 캡처한 1440×880 화면이다.
+- 당시 `public/media/interface-map.webp`는 운영 체험판의 JETANK 예제에서 그리퍼 제어 객체를 선택해 캡처한 1440×880 화면이었다. 2026.12.07 새 캡처로 바꿨다.
 - `public/media/maritime-demo.webp`는 DRIFT 공개 저장소의 `aa4862f` 시점 프런트엔드를 공식 예시 데이터와 `VITE_USE_MOCK=true`로 실행한 화면이다. 12시간 후 수색 구역을 선택했으며 지도 저작자 표기를 포함한다. 해커톤 시상 사진은 별도로 제공한다.
 - `public/media/quality-preview.webp`는 가상 데이터 사본 `quality-curves.html`에서 캡처했다. JETANK MP4는 91.13초이며 로컬에서 전체 디코딩을 확인했다.
 - `public/media/so101.webp`와 `public/models/so101.glb`는 아래에 기록한 공식 URDF와 STL로 만들었다. 출처와 변환 내역은 모델 폴더의 `so101-notice.txt`에 있다.
@@ -81,7 +86,7 @@
 | public/media/hackathon-award.webp | 157,678바이트 | 수상사진, 1600×1067 |
 | public/media/jetank-demo.mp4 | 8,806,291바이트 | 압축 결과 파일 존재. 전 구간 재생과 길이 확인은 로컬에서 수행 |
 | public/media/jetank-poster.webp | 31,178바이트 | 그리퍼로 블록을 든 45초 장면, 960×540 |
-| public/media/quality-form.webp | 143,872바이트 | 조회 조건 폼, 1000×2452 |
+| public/media/quality-form.webp | 143,872바이트 | 조회 조건 폼, 1000×2452. 2026.12.07 목업으로 교체하며 삭제 |
 | public/media/solar-methods.webp | 50,340바이트 | 방법론 이미지, 392×590 |
 | public/media/solar-aerial.webp | 20,576바이트 | 항공영상, 242×242 |
 | public/media/solar-mask.webp | 2,612바이트 | 패널 영역 마스크, 242×242 |

@@ -158,8 +158,7 @@ p { color: var(--text); line-height: 1.8; }
 .case-figure figcaption, .case-story .caption { margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .caption a { text-decoration: underline; text-underline-offset: 3px; }
 .solar-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-.quality-images { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.quality-images img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.team-figure { max-width: min(100%, 560px); }
 .demo-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 13px; }
 .demo-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 13px; border: 1px solid var(--rule); border-radius: 5px; font-size: 14px; }
 .demo-links a:hover { background: var(--pale); }
@@ -247,7 +246,7 @@ p { color: var(--text); line-height: 1.8; }
   .filters a { padding: 7px 9px; min-height: 36px; font-size: 13px; }
   .project-row { grid-template-columns: 1fr auto; gap: 7px; }
   .project-row>.field-label { grid-column: 1/-1; }
-  .quality-images, .demo-links { grid-template-columns: 1fr; }
+  .demo-links { grid-template-columns: 1fr; }
   .solar-steps { gap: 5px; }
   .section-head .text-link { font-size: 13px; }
   .detail-heading { padding-block: 20px 24px; }

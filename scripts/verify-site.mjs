@@ -50,7 +50,9 @@ for (const [html, photos] of [
   [umi, ["umi-simulation", "umi-gripper"]],
   [read(join(root, "projects", "autonomous-taxi", "index.html")), ["taxi-road", "taxi-bev", "taxi-segmentation", "taxi-virtual-gps"]],
   [read(join(root, "projects", "solar-forecast", "index.html")), ["solar-forecast-clouds", "solar-forecast-prediction"]],
-  [read(join(root, "projects", "power-demand", "index.html")), ["power-demand-errors", "power-demand-holiday"]]
+  [read(join(root, "projects", "power-demand", "index.html")), ["power-demand-errors", "power-demand-holiday"]],
+  [read(join(root, "projects", "interface-map", "index.html")), ["interface-map"]],
+  [read(join(root, "projects", "quality-platform", "index.html")), ["quality-agent-scope", "quality-agent-report", "quality-team"]]
 ]) {
   for (const photo of photos) assert.ok(html.includes(`src="/media/${photo}.webp"`), "상세 사진 누락 " + photo);
 }

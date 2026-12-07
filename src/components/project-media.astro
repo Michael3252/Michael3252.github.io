@@ -6,16 +6,18 @@ interface Props { project: Project }
 const { project: p } = Astro.props;
 const demos = [["timeline","검증 일정 타임라인"], ["report","결함과 시험 현황 보고서"], ["comparison","프로젝트별 검증 결과 비교"], ["curves","버그커브와 TC 실행률 비교"]];
 ---
-{p.slug === "interface-map" && <figure class="case-figure"><img src="/media/interface-map.webp" width="1440" height="880" loading="lazy" alt={p.coverAlt} /><figcaption>Interface Map 체험판에서 연 JETANK 공정 자동화 예제입니다.</figcaption></figure>}
+{p.slug === "interface-map" && <figure class="case-figure"><a href="/media/interface-map.webp" aria-label={p.coverAlt + " 크게 보기"}><img src="/media/interface-map.webp" width="1920" height="1080" loading="lazy" alt={p.coverAlt} /></a><figcaption>Interface Map 체험판에서 연 JETANK 공정 자동화 예제입니다. 그리퍼와 팔 IK 객체를 선택해 왼쪽에 상세 정보가 열려 있습니다.</figcaption></figure>}
 {p.slug === "maritime-search" && <div>
   <figure class="case-figure"><img src="/media/maritime-demo.webp" width="1440" height="900" loading="lazy" alt={p.coverAlt} /><figcaption>현행 DRIFT 데모의 12시간 후 수색 구역입니다. 저장소에서 제공하는 모의 데이터로 실행했습니다.</figcaption></figure>
   <figure class="case-figure"><img src="/media/hackathon-award.webp" width="1600" height="1067" loading="lazy" alt="해커톤 시상식에서 고용노동부 장관상을 받은 팀" /><figcaption>SSAFY X Kakao Tech Bootcamp AI Hackathon 시상식</figcaption></figure>
 </div>}
 {p.slug === "jetank" && <figure class="case-figure"><video controls playsinline preload="none" poster="/media/jetank-poster.webp" width="1280" height="720" aria-label="JETANK 제조물류 공정 시연"><source src="/media/jetank-demo.mp4" type="video/mp4" /></video><figcaption>실제 JETANK 시연 영상. 45초 무렵에 그리퍼가 블록을 든 모습이 보입니다. 전체 1분 31초.</figcaption></figure>}
 {p.slug === "quality-platform" && <div>
-  <p>조회 조건을 입력하는 폼과 검증 결과를 정리한 예시입니다. 모든 업무 데이터는 가상 데이터입니다.</p>
+  <p>업무 에이전트 목업과 검증 결과를 정리한 HTML 예시입니다. 모든 업무 데이터는 가상 데이터입니다.</p>
   <div class="demo-links">{demos.map(([slug,label]) => <a href={"/demos/quality-" + slug + ".html"}>{label}<Icon name="arrow" size={16}/></a>)}</div>
-  <div class="quality-images"><figure class="case-figure"><a href="/media/quality-form.webp"><img src="/media/quality-form.webp" alt="검증 데이터 조회 조건을 선택하는 FormHost 폼" width="1000" height="2452" loading="lazy" /></a><figcaption>FormHost 조건 선택 화면. 클릭하면 원본 비율로 볼 수 있습니다.</figcaption></figure><figure class="case-figure"><img src="/media/quality-team.webp" alt="SSAFY 기업연계 프로젝트 참여 단체사진" width="1600" height="1200" loading="lazy" /><figcaption>삼성전자 네트워크사업부 기업연계 프로젝트 참여</figcaption></figure></div>
+  <figure class="case-figure"><a href="/media/quality-agent-scope.webp" aria-label="조회 범위 확인 목업 크게 보기"><img src="/media/quality-agent-scope.webp" alt="TES AGENT 목업. 왼쪽 대화창에서 조회 범위 확인이 응답을 기다리고, 오른쪽 패널에 조회 기간, 결함 상태, 상세 조회 범위, 시험 현황 항목, 발표 자료 형식을 고르는 폼이 열려 있다." width="1920" height="1200" loading="lazy" /></a><figcaption>요청에 조회 기간과 결함 상태가 없자 에이전트가 FormHost 폼을 띄워 범위를 묻는 단계입니다.</figcaption></figure>
+  <figure class="case-figure"><a href="/media/quality-agent-report.webp" aria-label="조회 결과 목업 크게 보기"><img src="/media/quality-agent-report.webp" alt="TES AGENT 목업. 왼쪽 대화창에 고른 범위와 도구 호출 결과가 표시되고, 오른쪽 패널에 결함 건수, 시험 Pass율, 주 단위 결함 등록 추이와 주요 결함 표를 담은 report.html이 열려 있다." width="1920" height="1200" loading="lazy" /></a><figcaption>고른 범위로 조회해 만든 report.html을 옆 패널에 띄운 단계입니다. 두 화면은 TES.Web 데모의 디자인으로 재구성한 목업이며, 건수와 결함 ID 등은 가상 값입니다.</figcaption></figure>
+  <figure class="case-figure team-figure"><img src="/media/quality-team.webp" alt="SSAFY 기업연계 프로젝트 참여 단체사진" width="1600" height="1200" loading="lazy" /><figcaption>삼성전자 네트워크사업부 기업연계 프로젝트 참여</figcaption></figure>
 </div>}
 {p.slug === "solar-vision" && <div><div class="solar-steps">{[["solar-aerial","원본 항공영상"],["solar-mask","패널 영역 마스크"],["solar-components","연결요소 구분"]].map(([src,label])=><figure class="case-figure"><img src={"/media/"+src+".webp"} width="242" height="242" loading="lazy" alt={label}/><figcaption>{label}</figcaption></figure>)}</div><a href="/media/solar-methods.webp" class="text-link">원본 방법론 보기 <Icon name="arrow" size={15}/></a></div>}
 {p.slug === "umi" && <ModelView/>}
