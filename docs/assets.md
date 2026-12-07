@@ -11,6 +11,12 @@
 | public/media/power-demand-errors.webp | 전력수요 최종발표의 2024.11.06과 2024.01.20 오차 분석 그래프 두 장을 나란히 배치, 855×330 | 전력 수요 예측 상세 |
 | public/media/power-demand-holiday.webp | 전력수요 최종발표의 2024.02.09 설 연휴 예측 비교 그래프, 632×360 | 전력 수요 예측 상세 |
 
+## 2026.12.07 프로젝트 목록 썸네일
+
+- 전체 프로젝트 목록의 더 많은 프로젝트 영역을 없애고 모든 프로젝트를 썸네일 카드로 보여 준다.
+- `public/media/taxi-track.webp`는 사용자가 2026.12.07 대화에 첨부한 자율주행 택시 사진(1028×566)을 WebP로 옮긴 것이다. 원본은 공용 자료 `docs/projects/sources/portfolio-media/autonomous-taxi-track-2026-12-07.png`에 보관했다.
+- 태양광 발전량 예측은 `solar-forecast-clouds.webp`의 왼쪽 두 그림(위성 영상 원본과 K-Means 결과)이 보이도록 자르고, 전력 수요 예측은 `power-demand-holiday.webp` 그래프 전체를 흰 바탕에 넣었다. 두 썸네일은 새 파일 없이 CSS로 맞췄다.
+
 ## 2026.12.07 교체한 화면
 
 - `public/media/interface-map.webp`를 새로 캡처했다. 운영 체험판(app.interface-map.org/trial)의 JETANK 예제를 1600×900 화면, 2배 해상도로 열고 그리퍼와 팔 IK 객체를 선택한 뒤 45%로 확대했다. 2026.12.06 바뀐 객체 카드, 호출 연결선과 왼쪽 상세 패널이 보인다. 웹용은 1920×1080으로 줄였다.

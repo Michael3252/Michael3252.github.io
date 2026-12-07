@@ -108,7 +108,7 @@ export const projects: Project[] = [
     slug: "autonomous-taxi", title: "Jetson Orin Nano 기반 자율주행 택시", field: "robotics",
     summary: "축소 도로에서 횡단보도와 정지선을 인식하고, 외부 카메라로 차량 위치를 추정하는 가상 GPS를 만들었습니다.",
     role: "광각 영상을 위에서 내려다본 시점으로 바꾸고 도로 표시 인식 모델을 학습시켜 횡단보도와 정지선을 구분했습니다. 차량 위치는 외부 카메라 두 대가 읽은 ArUco 마커를 기준으로 추정했습니다.",
-    tags: ["Jetson Orin Nano", "YOLO26", "ArUco"],
+    tags: ["Jetson Orin Nano", "YOLO26", "ArUco"], cover: "taxi-track", coverAlt: "축소 도로 위의 자율주행 택시 차량. 차량 위에 ArUco 마커를 붙인 상자가 달려 있다.",
     reading: [
       ["축소 도로를 위에서 바라보는 시점으로", "카메라 앞쪽을 비스듬히 본 영상에는 가까운 횡단보도가 크게, 먼 차선은 좁게 보입니다. 광각 영상을 위에서 내려다본 시점(BEV)으로 변환해 노면 표시의 배치를 읽을 수 있게 했습니다.", [
         { image: "taxi-road", width: 1440, height: 1080, alt: "축소 도로 교차로를 낮은 시점에서 본 사진. 앞쪽 횡단보도 너머로 화살표와 차선이 보인다.", caption: "축소 도로의 교차로. 가까운 횡단보도와 먼 차선에서 원근 차이가 드러납니다." },
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     period: "2025년 1학기", setting: "미래설계학점 개인 프로젝트",
     summary: "기상예보와 직접 계산한 태양 위치로 다음 날 시간대별 태양광 발전량을 예측했습니다. MLP에 잔차 학습을 더해 전력시장 평가 기준의 오차를 낮췄습니다.",
     role: "전력경제 교수님께 태양광 발전량 예측을 위한 프로젝트 과목 개설을 요청해 한 학기 동안 혼자 수행했습니다. 예측할 때 실제로 받을 수 있는 기상예보만 입력으로 삼아 MLP를 설계했고, CatBoost 잔차 학습을 더해 NMAE를 약 12.8%에서 11.53%로 낮췄습니다.",
-    tags: ["MLP", "CatBoost", "Random Search", "K-Means"],
+    tags: ["MLP", "CatBoost", "Random Search", "K-Means"], cover: "solar-forecast-clouds", coverAlt: "천리안위성 2A호 적외 영상과 K-Means로 세 영역을 나눈 결과",
     reading: [
       ["학습할 발전량 데이터 찾기", "처음에는 제주 신재생에너지 발전시설의 위치를 모으고 가까운 관측소의 기상 기록과 위성 자료를 내려받았지만, 학습에 쓸 발전량 기록이 없었습니다. 와산리 태양광 발전소로 대상을 바꿔 학습 데이터를 만들고 MLP를 실험했습니다. 이후 발전소 위치와 과거 발전량을 함께 제공하는 산업통상자원부 공공데이터 활용 아이디어 공모전의 하루 전 발전량 예측 과제를 찾아, 제주 발전소 3곳의 시간별 발전 실적을 최종 데이터로 정했습니다."],
       ["위성 영상으로 구름을 읽으려던 시도", "구름의 양은 관측 자료와 단기예보가 서로 다른 단계로 표현해 그대로 맞출 수 없었습니다. 천리안위성 2A호 적외 영상에서 K-Means 군집화로 구름 영역을 추출하고 구름 이동을 예측하는 방법을 검토했지만, 국외 기상 정보까지 필요해 이 방향은 보류했습니다.", [
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     period: "2025.03 – 06", setting: "3인 팀 프로젝트, 예측 모델 구현 담당",
     summary: "기상과 달력 정보로 육지의 하루 최대와 최소 전력수요, 발생 시각을 예측했습니다. LSTM 예측에 XGBoost 잔차 보정을 더해 두 수요의 오차를 모두 낮췄습니다.",
     role: "LSTM으로 시간별 전력수요를 예측하고, 남은 오차를 XGBoost로 학습해 더하는 잔차 보정 모델을 구현했습니다. 2024년 시험 구간에서 하루 최대수요 MAPE는 2.95%에서 2.65%로, 최소수요 MAPE는 3.74%에서 2.79%로 낮아졌습니다.",
-    tags: ["LSTM", "XGBoost", "Keras", "Python"],
+    tags: ["LSTM", "XGBoost", "Keras", "Python"], cover: "power-demand-holiday", coverAlt: "2024년 2월 9일 설 연휴의 실제 수요와 두 예측을 비교한 선 그래프",
     reading: [
       ["예측 시점에 알 수 있는 변수로 고르기", "팀은 기상청 API 허브에서 지역별 기온, 습도, 일사량을 받아 시도별 판매전력량으로 가중 평균한 전국 대표값을 만들었습니다. 전력수요와 BTM 설비가 늘어나는 흐름은 역대 최대와 최소 수요로, 요일과 공휴일, 설과 추석은 달력 변수로 넣었습니다. 하루 수요 패턴을 군집화한 번호는 예측 시점에 미리 알기 어려워 빼고, 태양광 발전량은 야간 ESS 방전량이 섞여 있어 제외했습니다."],
       ["LSTM 예측에 잔차 보정 더하기", "직전 48시간의 기온, 습도, 일사량, 체감온도, 역대 최대와 최소 수요, 달력 변수를 받아 다음 1시간 수요를 예측하는 LSTM을 구현했습니다. 2021년부터 2023년까지를 학습과 검증에 쓰고 2024년 전체를 시험 구간으로 남겼습니다. 학습 구간에서 LSTM이 남긴 오차를 마지막 시점의 입력으로 다시 학습하는 XGBoost를 붙이고, 그 예측값을 LSTM 결과에 더했습니다."],
@@ -160,7 +160,8 @@ export const projects: Project[] = [
   }
 ];
 
-export const featured = projects.filter(project => project.cover);
+const featuredSlugs = ["interface-map", "maritime-search", "jetank", "quality-platform", "solar-vision", "umi"];
+export const featured = projects.filter(project => featuredSlugs.includes(project.slug));
 export const education = [
   ["2026.01 – 12 예정", "삼성청년SW·AI아카데미 15기", "1학기 925시간 이수. 웹, AI, 임베디드, 알고리즘 실습"],
   ["2020.03 – 2026.02", "상명대학교 서울캠퍼스", "전기공학전공 공학사"]

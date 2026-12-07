@@ -41,6 +41,8 @@ for (const route of [...routes, "/404.html"]) {
 const home = read(join(root, "index.html"));
 assert.equal((home.match(/class="card-link"/g) || []).length, 6, "홈 대표 프로젝트 수");
 const archive = read(join(root, "projects", "index.html"));
+assert.equal((archive.match(/class="card-link"/g) || []).length, details.length, "목록의 썸네일 카드 수");
+assert.ok(!archive.includes("더 많은 프로젝트"), "목록에 썸네일 없는 프로젝트 영역 노출");
 for (const route of details) assert.ok(archive.includes('href="' + route + '"'), "목록 누락 " + route);
 assert.ok(!home.includes(".glb"), "홈에서 3D 모델 선로딩");
 assert.ok(!home.includes("/media/so101.webp"), "홈에 로봇팔 구조 렌더링 노출");
