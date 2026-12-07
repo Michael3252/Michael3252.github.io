@@ -60,6 +60,8 @@ for (const [html, photos] of [
 }
 assert.ok(!existsSync(join(root, "projects", "wind-forecast")), "삭제한 풍력 프로젝트 상세");
 assert.ok(!archive.includes("풍력"), "목록에 풍력 프로젝트 노출");
+const pdf = readFileSync(join(root, "pdf", "kim-hyeonseok-portfolio.pdf")).toString("latin1");
+assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, details.length + 2, "PDF 쪽 수(표지, 프로젝트, 이력). npm run pdf로 다시 생성");
 const glb = readFileSync(join(root, "models", "so101.glb"));
 assert.equal(glb.toString("ascii", 0, 4), "glTF");
 assert.equal(glb.readUInt32LE(8), glb.length);
