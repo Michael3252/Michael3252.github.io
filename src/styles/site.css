@@ -54,6 +54,7 @@ p { color: var(--text); line-height: 1.8; }
 .hero h1 { font-size: clamp(39px,3.7vw,59px); line-height: 1.24; font-weight: 600; letter-spacing: -.055em; }
 .hero h1 strong { display: inline-block; font-size: 1.48em; font-weight: 820; margin-left: -.045em; line-height: 1.13; }
 .name-stop { color: var(--blue); }
+.hero-text p { margin-top: 16px; font-size: clamp(16px,1.35vw,21px); color: #3c4e63; line-height: 1.6; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .btn { min-height: 45px; padding: 10px 17px; gap: 9px; border-radius: 6px; justify-content: center; font-weight: 670; font-size: 14px; line-height: 1.5; border: 1px solid transparent; }
 .primary { background: var(--blue); color: white; }
@@ -221,6 +222,7 @@ p { color: var(--text); line-height: 1.8; }
 @media (max-width: 520px) {
   .hero h1 { font-size: 25px; }
   .hero h1 strong { font-size: 1.55em; }
+  .hero-text p { margin-top: 8px; font-size: 14px; }
   .card-grid { grid-template-columns: 1fr; }
   .resume-tools .btn { min-height: 42px; padding: 9px 13px; }
   .project-cover { aspect-ratio: 1.88; }
