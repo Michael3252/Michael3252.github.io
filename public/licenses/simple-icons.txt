@@ -1,0 +1,4 @@
+Simple Icons (https://simpleicons.org), version 16.41.0
+
+Brand icon shapes for Python, C++, JavaScript, React, Docker and Model Context Protocol are taken from Simple Icons, released under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+The brands themselves remain trademarks of their respective owners.

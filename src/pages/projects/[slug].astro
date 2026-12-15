@@ -1,31 +1,67 @@
 ---
 import Site from "../../layouts/site.astro";
 import Icon from "../../components/icon.astro";
-import Media from "../../components/project-media.astro";
-import { projects, fields } from "../../data/portfolio";
+import ModelView from "../../components/model-view.astro";
+import { projects, fields, type Photo } from "../../data/portfolio";
 export function getStaticPaths() { return projects.map((project, i) => ({ params: { slug: project.slug }, props: { p: project, next: projects[(i + 1) % projects.length] } })); }
 const { p, next } = Astro.props;
-const material = ["interface-map", "maritime-search", "jetank", "quality-platform", "solar-vision", "umi"].includes(p.slug);
+const media = (photo: Photo) => `/media/${photo.image}.webp`;
+const facts = [["기간", p.period], ["형태", p.team], ["내 역할", p.position], ["핵심 결과", p.result]].filter(([, value]) => value);
+const heroPhotos = p.hero.photos || [];
 ---
-<Site title={p.title} description={p.summary} image={p.cover && "/media/"+p.cover+".webp"}>
-  <div class={"wrap detail theme-" + p.field}>
+<Site title={p.title} description={p.summary} image={"/media/" + p.cover + ".webp"}>
+  <article class={"wrap detail theme-" + p.field}>
     <a class="back-link" href="/projects/"><Icon name="back" size={15}/>전체 프로젝트</a>
-    <header class="detail-heading"><a class="field-label" href={"/projects/field/"+p.field+"/"}>{fields[p.field]}</a><h1>{p.title}</h1><p>{p.role}</p></header>
-    <div class="case-body">
-      <aside class="case-meta"><dl>{p.period && <><dt>기간</dt><dd>{p.period}</dd></>}{p.setting && <><dt>참여 형태</dt><dd>{p.setting}</dd></>}{p.award && <><dt>수상</dt><dd>{p.award}</dd></>}<dt>기술과 방법</dt><dd class="tags">{p.tags.map(t=><span>{t}</span>)}</dd></dl>{p.links?.map(([label,href])=><a class="aside-link" href={href}>{label} <Icon name="external" size={14}/></a>)}</aside>
-      {(p.reading || material) && <div class="case-story">
-        {p.reading?.map(([heading, body, photos]) => <section>
-          <h2>{heading}</h2><p>{body}</p>
-          {photos?.map(photo => <figure class:list={["case-figure", { "portrait-figure": photo.height > photo.width }]}>
-            <a href={`/media/${photo.image}.webp`} aria-label={photo.alt + " 크게 보기"}>
-              <img src={`/media/${photo.image}.webp`} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt}/>
-            </a>
+    <header class="detail-heading">
+      <a class="field-label" href={"/projects/field/" + p.field + "/"}>{fields[p.field]}</a>
+      <h1>{p.title}</h1>
+      <p>{p.summary}</p>
+      <dl class="fact-bar">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </header>
+
+    {p.hero.video
+      ? <figure class="detail-hero"><video controls playsinline preload="none" poster={p.hero.video.poster} width={p.hero.video.width} height={p.hero.video.height} aria-label={p.hero.video.label}><source src={p.hero.video.src} type="video/mp4" /></video><figcaption>{p.hero.video.caption}</figcaption></figure>
+      : heroPhotos.length > 1
+        ? <figure class="detail-hero hero-row"><div>{heroPhotos.map(photo => <div><img src={media(photo)} width={photo.width} height={photo.height} alt={photo.alt}/><span>{photo.caption}</span></div>)}</div>{p.hero.caption && <figcaption>{p.hero.caption}</figcaption>}</figure>
+        : heroPhotos.map(photo => <figure class="detail-hero"><a href={media(photo)} aria-label={photo.alt + " 크게 보기"}><img src={media(photo)} width={photo.width} height={photo.height} alt={photo.alt}/></a><figcaption>{photo.caption}</figcaption></figure>)}
+
+    <section class="case-section" aria-labelledby="intro-title">
+      <h2 id="intro-title"><span>01</span>프로젝트 소개</h2>
+      <div class="case-content"><p>{p.intro}</p></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="role-title">
+      <h2 id="role-title"><span>02</span>개인 기여</h2>
+      <div class="case-content"><ul class="contributions">{p.contributions.map(item => <li><Icon name="check" size={18}/><span>{item}</span></li>)}</ul></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="detail-title">
+      <h2 id="detail-title"><span>03</span>세부 설명</h2>
+      <div class="case-content">
+        {p.details.map(detail => <div class="case-block">
+          <h3>{detail.heading}</h3>
+          <p>{detail.body}</p>
+          {detail.photos?.map(photo => <figure class:list={["case-figure", { "portrait-figure": photo.height > photo.width, "small-figure": photo.width < 700 }]}>
+            <a href={media(photo)} aria-label={photo.alt + " 크게 보기"}><img src={media(photo)} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt}/></a>
             <figcaption>{photo.caption}</figcaption>
           </figure>)}
-        </section>)}
-        {material && <section class="case-material"><h2>프로젝트 자료</h2><Media project={p}/></section>}
-      </div>}
-    </div>
-    <a class="next-project" href={"/projects/"+next.slug+"/"}><span>다음 프로젝트</span><strong>{next.title}</strong><Icon name="arrow" size={23}/></a>
-  </div>
+          {detail.model && <ModelView/>}
+        </div>)}
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="stack-title">
+      <h2 id="stack-title"><span>04</span>기술 스택과 링크</h2>
+      <div class="case-content">
+        <dl class="stack-list">
+          <div><dt>기술</dt><dd class="tags">{p.stack.map(item => <span>{item}</span>)}</dd></div>
+          {p.methods && <div><dt>방법</dt><dd class="tags">{p.methods.map(item => <span>{item}</span>)}</dd></div>}
+        </dl>
+        {p.links && <div class="project-links">{p.links.map(([label, href]) => <a href={href}>{label}<Icon name={href.startsWith("http") ? "external" : "arrow"} size={15}/></a>)}</div>}
+        {p.linkNote && <p class="link-note">{p.linkNote}</p>}
+      </div>
+    </section>
+
+    <a class="next-project" href={"/projects/" + next.slug + "/"}><span>다음 프로젝트</span><strong>{next.title}</strong><Icon name="arrow" size={23}/></a>
+  </article>
 </Site>

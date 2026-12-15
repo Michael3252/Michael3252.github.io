@@ -1,13 +1,14 @@
 ---
-interface Props { name: "arrow" | "external" | "file" | "github" | "print" | "mail" | "cube" | "back" | "up"; size?: number; }
+interface Props { name: "arrow" | "external" | "file" | "github" | "mail" | "cube" | "back" | "up" | "copy" | "check"; size?: number; }
 const { name, size = 18 } = Astro.props;
 const paths = {
   arrow: "M4 12h15m-6-6 6 6-6 6", external: "M6 18 18 6M7 6h11v11",
   back: "M20 12H5m6-6-6 6 6 6", up: "M12 20V5m-6 6 6-6 6 6",
   file: "M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6",
-  print: "M7 8V3h10v5 M7 17H4V9h16v8h-3 M7 14h10v7H7z M16 11h1",
   mail: "M3 5h18v14H3z M3 6l9 7 9-7",
-  cube: "M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"
+  cube: "M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10",
+  copy: "M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666 M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1",
+  check: "M5 12l5 5l10 -10"
 };
 ---
 <svg width={size} height={size} class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">

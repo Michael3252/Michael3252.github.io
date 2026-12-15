@@ -1,6 +1,6 @@
 # 김현석 개발자 포트폴리오
 
-웹서비스, AI 응용과 로봇 제어 경험을 소개하는 한국어 포트폴리오입니다. Astro와 TypeScript로 홈, 전체 프로젝트 목록, 분야별 목록, 프로젝트 상세 10개, 인쇄용 이력서와 404 페이지를 생성합니다.
+웹서비스, AI 응용과 로봇 제어 경험을 소개하는 한국어 포트폴리오입니다. Astro와 TypeScript로 홈, 전체 프로젝트 목록, 분야별 목록, 프로젝트 상세 10개, 이력서와 404 페이지를 생성합니다.
 
 ## 로컬 실행
 
@@ -28,16 +28,6 @@ npm run preview
 - [데모](public/demos)에는 가상 데이터로 구성한 삼성청년SW·AI아카데미 기업연계 프로젝트의 HTML 예시 4개가 있습니다.
 - SO-ARM101은 공식 형상으로 만든 정적 이미지부터 표시합니다. UMI 상세에서 3D 모델 열기를 누르면 뷰어와 GLB가 로드됩니다. [모델 출처 및 변환 내역](public/models/so101-notice.txt)
 - [작업 인계](docs/handoff.md), [계획](docs/portfolio-plan.md), [자료 안내](docs/assets.md)는 초기 문서 커밋 시점의 기록입니다.
-
-## 포트폴리오 PDF
-
-`public/pdf/kim-hyeonseok-portfolio.pdf`는 [PDF 생성 스크립트](scripts/build-pdf.mjs)가 프로젝트 데이터로 만듭니다. 표지, 프로젝트마다 한 쪽, 이력 순서입니다. 프로젝트 내용을 고치면 PDF를 다시 생성해 함께 커밋합니다.
-
-```bash
-npm run pdf
-```
-
-Microsoft Edge 또는 Google Chrome과 Noto Sans KR 정적 글꼴(Regular, Medium, Bold)이 필요합니다. 설치 경로가 다르면 `PDF_BROWSER`, `PDF_FONT_DIR` 환경 변수로 지정합니다. 어느 쪽이든 본문이 넘치면 생성을 멈추고 남는 높이를 쪽마다 출력합니다. `npm run pdf -- --preview <폴더>`로 쪽별 PNG를 함께 저장할 수 있습니다. PDF에만 쓰는 사진 배치와 링크는 스크립트 위쪽 설정에 있습니다. `npm test`는 PDF 쪽 수가 프로젝트 수와 맞는지도 확인합니다.
 
 ## GitHub Pages
 
