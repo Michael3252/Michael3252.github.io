@@ -26,6 +26,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "dalgrak", title: "달그락", field: "ai",
+    period: "2026.12", setting: "개인 프로젝트",
+    summary: "가상 쇼핑몰의 고객센터 에이전트입니다. 한 문장에 담긴 여러 부탁을 담당 에이전트들이 동시에 처리하고, 환불처럼 돈이 움직이는 판단은 코드 규칙에 맡겼습니다.",
+    role: "주제와 개발 범위를 정하고 AI 코딩 도구로 구현했습니다. LangGraph로 여러 부탁의 동시 처리, 고객 동의와 상담원 심사 대기, 실패한 요청만 상담원에게 넘기는 흐름을 구성했습니다.",
+    tags: ["LangGraph", "Python", "LangChain", "Claude API", "FastAPI", "React", "SQLite"],
+    cover: "dalgrak-chat", coverAlt: "달그락 쇼핑몰 화면 오른쪽에 상담 창이 열려 있고, 머그 1개를 18,000원에 환불할지 고객의 동의를 기다리는 장면",
+    reading: [
+      ["안내에서 그치지 않는 상담", "서울시의 온라인 쇼핑 이용자 조사에서 챗봇 상담의 불만 1위는 질문과 상관없는 획일적인 답(39.4%), 2위는 복잡한 문의를 처리하지 못하는 것(23.4%)이었습니다. 그래서 취소, 반품, 교환, 배송지 변경을 상담 안에서 접수하고 환불이나 교환 출고까지 마무리하는 고객센터를 만들었습니다. 가상 쇼핑몰과 결제사, 고객의 상담 창, 상담원이 심사하고 이어받는 화면을 함께 구성했습니다.", [
+        { image: "dalgrak-chat", width: 1440, height: 900, alt: "달그락 쇼핑몰 화면 오른쪽의 상담 창. 취소, 반품, 교환 담당이 법랑 머그 1개를 18,000원에 환불할지 묻고, 상품 금액과 반품 배송비, 확인한 규정과 동의 버튼을 보여 준다.", caption: "머그 환불을 요청한 상담입니다. 돌려받을 금액과 규정 확인 결과를 보여 주며 고객의 동의를 기다립니다." }
+      ]],
+      ["여러 부탁을 동시에 맡기고 답을 기다리기", "고객의 말을 요청 단위로 한 번 나누고, Send로 담당 에이전트들에게 동시에 맡깁니다. 고객에게 물을 것이 생긴 담당은 interrupt로 그 자리에서 멈추고, 고객이 답하면 Command(resume)로 멈춘 자리부터 이어 갑니다. 상담과 신청 처리는 다른 그래프로 나눴습니다. 노드별로 재시도와 제한 시간, 오류 처리를 두어 모델 오류나 결제사 장애가 난 요청만 상담원에게 넘깁니다.", [
+        { image: "dalgrak-run", width: 1440, height: 900, alt: "실행 보기 화면. 요청 나누기 뒤에 여러 담당 노드가 갈라지고, 취소, 반품, 교환 담당만 고객의 답을 기다리는 상태로 표시된다. 아래 시간표에는 담당별 처리 시간이 나온다.", caption: "실행 보기 화면입니다. 그래프가 스트리밍하는 노드의 시작과 끝으로 그렸고, 고객의 답을 기다리는 담당만 멈춰 있습니다." }
+      ]],
+      ["돈이 움직이는 판단은 코드에", "모델에게는 읽기 도구만 주고, 환불 여부와 금액은 코드 규칙이 정합니다. 상품 금액이 10만 원 이상인 반품과 교환은 상담원 심사로 보냅니다. 고객의 동의는 그때 보여 준 견적에 묶고, 멱등 키를 써서 환불 도중 서버가 꺼져도 한 번만 환불되게 했습니다. 서버 시험 183개로 이 흐름을 확인했습니다. Claude Opus 5.5에게 86문제를 한 번씩 풀게 한 평가에서 모델은 모두 맞혔고 낱말 규칙은 57문제를 맞혔습니다. 문제와 지시문을 같은 사람이 만들었으므로 실제 고객 앞에서의 정답률은 아닙니다.", [
+        { image: "dalgrak-review", width: 1440, height: 900, alt: "상담원 심사 화면. 법랑 주전자 1.8L 반품 신청에 고객이 한 말, AI 요약, 심사로 온 까닭인 상품 금액 100,000원 이상, 확인한 규정과 금액, 승인과 반려 버튼이 있다.", caption: "상담원 심사 화면입니다. 규정 확인 결과와 금액, AI 요약을 보고 승인하거나 반려합니다." }
+      ]]
+    ]
+  },
+  {
     slug: "interface-map", title: "Interface Map", field: "service",
     period: "2026.08.10부터 운영", setting: "서비스 기획, 개발 및 운영",
     summary: "공동 편집 설계 도구를 만들어 운영합니다. 사용자 피드백을 받아 캔버스에 객체별 띠지와 파일 확장자 아이콘을 추가했습니다.",
@@ -160,7 +179,7 @@ export const projects: Project[] = [
   }
 ];
 
-const featuredSlugs = ["interface-map", "maritime-search", "jetank", "quality-platform", "solar-vision", "umi"];
+const featuredSlugs = ["dalgrak", "interface-map", "maritime-search", "jetank", "quality-platform", "solar-vision", "umi"];
 export const featured = projects.filter(project => featuredSlugs.includes(project.slug));
 export const education = [
   ["2026.01 – 12 예정", "삼성청년SW·AI아카데미 15기", "1학기 925시간 이수. 웹, AI, 임베디드, 알고리즘 실습"],

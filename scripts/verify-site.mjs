@@ -9,7 +9,7 @@ const sitemap = read(join(root, "sitemap.xml"));
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 const details = routes.filter(route => /^\/projects\/[^/]+\/$/.test(route));
 assert.equal(new Set(routes).size, routes.length, "사이트맵 경로 중복");
-assert.equal(details.length, 9, "프로젝트 상세 수");
+assert.equal(details.length, 10, "프로젝트 상세 수");
 assert.equal(readdirSync(join(root, "demos")).filter(name => name.endsWith(".html")).length, 4);
 
 function fileFor(url) {
@@ -39,7 +39,7 @@ for (const route of [...routes, "/404.html"]) {
   fileFor(new URL(ogImage[1]));
 }
 const home = read(join(root, "index.html"));
-assert.equal((home.match(/class="card-link"/g) || []).length, 6, "홈 대표 프로젝트 수");
+assert.equal((home.match(/class="card-link"/g) || []).length, 7, "홈 대표 프로젝트 수");
 const archive = read(join(root, "projects", "index.html"));
 assert.equal((archive.match(/class="card-link"/g) || []).length, details.length, "목록의 썸네일 카드 수");
 assert.ok(!archive.includes("더 많은 프로젝트"), "목록에 썸네일 없는 프로젝트 영역 노출");
@@ -50,6 +50,7 @@ const umi = read(join(root, "projects", "umi", "index.html"));
 assert.doesNotMatch(umi, /<video\b|\.mp4\b/i, "UMI에는 스크린샷만 게시");
 for (const [html, photos] of [
   [umi, ["umi-simulation", "umi-gripper"]],
+  [read(join(root, "projects", "dalgrak", "index.html")), ["dalgrak-chat", "dalgrak-run", "dalgrak-review"]],
   [read(join(root, "projects", "autonomous-taxi", "index.html")), ["taxi-road", "taxi-bev", "taxi-segmentation", "taxi-virtual-gps"]],
   [read(join(root, "projects", "solar-forecast", "index.html")), ["solar-forecast-clouds", "solar-forecast-prediction"]],
   [read(join(root, "projects", "power-demand", "index.html")), ["power-demand-errors", "power-demand-holiday"]],

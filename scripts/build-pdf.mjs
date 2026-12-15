@@ -26,6 +26,9 @@ const fontFaces = [[400, "Regular"], [500, "Medium"], [700, "Bold"]].map(([weigh
 
 // 상세 페이지에 없는 사진과 PDF에만 붙이는 링크. 나머지 내용은 모두 사이트 데이터에서 가져온다.
 const pages = {
+  dalgrak: {
+    rows: [["dalgrak-chat", "dalgrak-run"]]
+  },
   "interface-map": {
     rows: [[{ image: "interface-map", caption: "Interface Map으로 그린 옷 쇼핑몰 구조입니다. 웹 앱의 화면부터 API 서버, 서비스, 데이터베이스까지 객체 22개와 인터페이스 38개를 한 캔버스에 담았습니다." }]]
   },
