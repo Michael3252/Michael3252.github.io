@@ -120,7 +120,7 @@ function coverPage(total) {
   toc.push(`<a class="theme-cv" href="#page-${pad(total)}"><span class="field">이력</span><span>학력, 수상 및 자격</span><span class="no">${pad(total)}</span></a>`);
   return `<section class="page cover theme-service" id="page-01">${top("포트폴리오 소개")}<div class="content">
     <p class="eyebrow">소프트웨어 개발자</p><p class="name">김현석</p>
-    <p class="intro">팀이 함께 편집하는 설계 도구를 만들어 운영합니다. 항공영상에서 태양광 패널을 찾고, 로봇팔이 카메라로 찾은 블록을 집도록 제어했습니다.</p>
+    <p class="intro">사용자의 문제를 찾아 웹서비스와 AI로 해결합니다. 서비스의 기획과 개발, 배포, 운영을 모두 경험했고, 로봇 제어 프로젝트도 수행했습니다.</p>
     <dl class="contact"><dt>이메일</dt><dd>${link(contact.email, "mailto:" + contact.email)}</dd><dt>GitHub</dt><dd>${link(contact.github.replace("https://", ""), contact.github)}</dd></dl>
     <nav class="toc"><h2>프로젝트와 이력</h2>${toc.join("")}</nav>
   </div>${foot(`<span>웹 포트폴리오</span>${link("michael3252.github.io", "/")}`, 1, total)}</section>`;
